@@ -1,0 +1,73 @@
+<!doctype html>
+<!--suppress HtmlUnknownTarget, SpellCheckingInspection -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoviWeb App – Movies</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ url_for('index') }}" class="logo-link">🎬 MoviWeb App</a></h1>
+    <nav><a href="{{ url_for('index') }}">← Back to Users</a></nav>
+  </header>
+  {% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+      <ul class="flash-list" aria-live="polite">
+        {% for category, message in messages %}
+          <li class="flash {{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+  <main class="container">
+    <h2>Movies for {{ user.name }}</h2>
+
+    <h3>Add Movie</h3>
+    <form method="post" action="{{ url_for('add_movie', user_id=user.id) }}">
+      <input type="text" name="name" placeholder="Movie title (OMDb)" aria-label="Movie title" maxlength="200" autocomplete="off" required>
+      <button type="submit" class="btn">Add</button>
+    </form>
+
+    <ul class="movie-grid">
+      {% for m in movies %}
+        <li class="card">
+          {% if m.poster_url %}
+            <div class="poster-wrap">
+              <img class="poster" src="{{ m.poster_url }}" alt="{{ m.name }} poster" loading="lazy" decoding="async">
+            </div>
+          {% endif %}
+          <div class="card-body">
+            <h3>{{ m.name }}</h3>
+            <p>
+              {% if m.year %} ({{ m.year }}){% endif %}
+              {% if m.director %} – {{ m.director }}{% endif %}
+            </p>
+            <form method="post" action="{{ url_for('update_movie', user_id=user.id, movie_id=m.id) }}">
+              <input type="text" name="title" placeholder="New title" aria-label="New title" maxlength="200" autocomplete="off" required>
+              <button type="submit" class="btn" aria-label="Update movie title">Update</button>
+            </form>
+            <form method="post" action="{{ url_for('delete_movie', user_id=user.id, movie_id=m.id) }}">
+              <button type="submit" class="btn danger small" aria-label="Delete movie">🗑️</button>
+            </form>
+          </div>
+        </li>
+      {% else %}
+        <li>No movies yet.</li>
+      {% endfor %}
+    </ul>
+
+  </main>
+  <script>
+  document.querySelectorAll('form[action*="delete_movie"]').forEach(form => {
+    form.addEventListener('submit', e => {
+      const movieTitle = form.closest('.card').querySelector('h3')?.textContent || 'this movie';
+      if (!confirm(`Really delete ${movieTitle}?`)) {
+        e.preventDefault();
+      }
+    });
+  });
+  </script>
+</body>
+</html>

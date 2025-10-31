@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoviWeb App – Users</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ url_for('index') }}" class="logo-link">🎬 MoviWeb App</a></h1>
+  </header>
+  {% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+      <ul class="flash-list" aria-live="polite">
+        {% for category, message in messages %}
+          <li class="flash {{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+  <main class="container">
+    <h2>Registered Users</h2>
+    <ul class="user-grid">
+      {% for user in users %}
+        <li class="user-item">
+          <a href="{{ url_for('user_movies', user_id=user.id) }}">{{ user.name }}</a>
+          <form method="post" action="{{ url_for('delete_user', user_id=user.id) }}">
+            <button type="submit" class="btn danger small" title="Delete user" aria-label="Delete user">🗑️</button>
+          </form>
+        </li>
+      {% else %}
+        <li>No users yet.</li>
+      {% endfor %}
+    </ul>
+
+    <h3>Add New User</h3>
+    <form method="post" action="{{ url_for('add_user') }}">
+      <input type="text" name="name" placeholder="Enter name" aria-label="User name" maxlength="100" autocomplete="off" required>
+      <button type="submit">Add</button>
+    </form>
+  </main>
+<script>
+// Custom confirmation for delete actions
+document.querySelectorAll('.user-item form').forEach(form => {
+  form.addEventListener('submit', e => {
+    if (!confirm('Really delete this user and all their movies?')) {
+      e.preventDefault();
+    }
+  });
+});
+</script>
+</body>
+</html>

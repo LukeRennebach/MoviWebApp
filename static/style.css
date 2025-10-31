@@ -1,0 +1,209 @@
+/* ===== MoviWeb App – Clean CSS (pure stylesheet) ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: #0e0f12; /* space gray */
+  color: #e6e7ea;
+  line-height: 1.5;
+}
+
+:root {
+  --bg: #0e0f12;
+  --panel: #17181c;
+  --panel-2: #1f2229;
+  --text: #e6e7ea;
+  --muted: #9aa0aa;
+  --border: #2a2d36;
+  --accent: #3b82f6;
+  --accent-2: #2563eb;
+  --danger: #ef4444;
+}
+
+/* Header */
+header {
+  background: #17181c;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem;
+}
+header h1 { font-size: 1.2rem; }
+header nav a { color: var(--text); text-decoration: none; padding: .4rem .6rem; border-radius: 8px; }
+header nav a:hover { background: #22252d; }
+
+/* Container */
+.container {
+  width: min(1100px, 92vw);
+  margin: 2rem auto;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+}
+
+h1, h2, h3 { margin: 0 0 1rem; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { color: var(--text); }
+
+/* Forms & Buttons */
+form { margin: .75rem 0; display: flex; gap: .5rem; flex-wrap: wrap; }
+input[type="text"] {
+  flex: 0 1 50%;
+  padding: .55rem .7rem; border-radius: 10px; border: 1px solid var(--border);
+  background: #0f1117; color: var(--text);
+}
+input[type="text"]::placeholder { color: var(--muted); }
+button, .btn {
+  background: var(--accent);
+  border: 1px solid var(--accent-2);
+  color: #fff;
+  border-radius: 10px;
+  padding: .55rem .9rem;
+  cursor: pointer;
+}
+button:hover, .btn:hover { filter: brightness(1.06); }
+.btn.danger { background: var(--danger); border-color: #b33131; }
+
+/* Movie Grid */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  margin: 1rem 0 2rem;
+}
+@media (max-width: 1100px) { .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .movie-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  display: flex; flex-direction: column;
+}
+.poster { width: 100%; height: 280px; object-fit: contain; display: block; margin: 0 auto; border-radius: 10px; }
+.card-body {
+  padding: .9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.card-body form {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: .25rem 0;
+}
+
+.card-body input[type="text"] {
+  text-align: center;
+  width: 60%;
+}
+
+.card-body button.btn.danger {
+  background-color: #8b1e1e;
+  border-color: #5c1414;
+}
+
+.card-body button.btn.danger:hover {
+  background-color: #a22a2a;
+}
+/* Tighter spacing inside movie cards */
+.card-body form { margin: .35rem 0; }
+.card-body form + form { margin-top: .35rem; }
+
+.card-body h3 { margin: 0 0 .45rem; font-size: 1.08rem; line-height: 1.3; overflow-wrap: anywhere; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+
+/* Flash messages (optional) */
+.flash-list { width: min(960px, 92vw); margin: .75rem auto 0; padding: 0; list-style: none; }
+.flash { margin: 0 0 .5rem; padding: .6rem .8rem; border-radius: 12px; border: 1px solid var(--border); background: #0b1324; }
+.flash.success { border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.1); color: #bbf7d0; }
+.flash.error   { border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.1); color: #fecaca; }
+.flash.info    { border-color: rgba(59,130,246,.45); background: rgba(59,130,246,.1); color: #bfdbfe; }
+.flash.warning { border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.1); color: #fde68a; }
+
+/* User Landing Page */
+.user-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.user-grid li {
+  list-style: none;
+}
+
+.user-grid a {
+  display: block;
+  padding: 1rem 2rem;
+  background: var(--panel);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  transition: all 0.2s ease-in-out;
+}
+
+.user-grid a:hover {
+  background: var(--accent-2);
+  transform: translateY(-2px);
+}
+
+.user-item { display: flex; align-items: center; gap: .6rem; }
+.user-item form { margin: 0; }
+.btn.small { padding: .35rem .6rem; font-size: .85rem; }
+
+/* Center the Add New User form on the landing page */
+form[action="/users"] {
+  display: flex;                 /* ensure row layout */
+  justify-content: center;       /* center horizontally */
+  align-items: center;           /* vertical alignment */
+  gap: 0.5rem;                   /* space between input and button */
+  margin-top: 1rem;              /* slight separation from list */
+}
+
+form[action="/users"] input[type="text"] {
+  flex: 0 0 auto;
+  width: 40%;
+  max-width: 300px;              /* keep it compact */
+  text-align: center;            /* placeholder/text centered */
+}
+/* ---- Global link for header logo ---- */
+.logo-link { text-decoration: none; color: inherit; }
+.logo-link:hover { opacity: .8; }
+
+/* ---- Button polish & hover effects ---- */
+.btn { transition: all .15s ease-in-out; }
+
+/* Make the small danger button a compact circular icon */
+.btn.small {
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0; /* override generic padding for perfect circle */
+}
+
+/* Visible hover feedback for delete icon */
+.btn.danger.small:hover {
+  background-color: #b91c1c;
+  transform: scale(1.1);
+  box-shadow: 0 0 6px rgba(239,68,68,0.7);
+}
+
+/* Keyboard accessibility */
+.btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
